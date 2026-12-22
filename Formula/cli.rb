@@ -57,10 +57,10 @@ class Cli < Formula
     end
     if OS.linux? && Hardware::CPU.intel?
       bin.install "hotdata"
-    generate_completions_from_executable(bin/"hotdata", "completions")
     end
 
     install_binary_aliases!
+    generate_completions_from_executable(bin/"hotdata", "manage", "completions")
 
     # Homebrew will automatically install these, so we don't need to do that
     doc_files = Dir["README.*", "readme.*", "LICENSE", "LICENSE.*", "CHANGELOG.*"]
